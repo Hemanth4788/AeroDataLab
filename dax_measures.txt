@@ -1,0 +1,60 @@
+-- Core volume and revenue measures
+Total Passengers =
+COUNT ( Bookings[BookingID] )
+
+Total Revenue =
+SUM ( Bookings[TicketPrice] )
+
+Average Ticket Price =
+AVERAGE ( Bookings[TicketPrice] )
+
+Total Flights =
+DISTINCTCOUNT ( Flights[FlightID] )
+
+Average Delay (Minutes) =
+AVERAGE ( FlightPerformance[DelayMinutes] )
+
+On-Time Performance % =
+VAR OnTimeFlights =
+    CALCULATE (
+        COUNTROWS ( FlightPerformance ),
+        FlightPerformance[DelayMinutes] < 15
+    )
+VAR TotalPerfFlights =
+    COUNTROWS ( FlightPerformance )
+RETURN
+DIVIDE ( OnTimeFlights, TotalPerfFlights )
+
+-- Date table-based measures (requires 'Date' related to Bookings[BookingDate])
+Passenger Count =
+[Total Passengers]
+
+Passenger Count PM =
+CALCULATE (
+    [Passenger Count],
+    DATEADD ( 'Date'[Date], -1, MONTH )
+)
+
+Passenger Growth Rate MoM % =
+VAR CurrentPassengers = [Passenger Count]
+VAR PrevPassengers = [Passenger Count PM]
+RETURN
+DIVIDE ( CurrentPassengers - PrevPassengers, PrevPassengers )
+
+Revenue PM =
+CALCULATE (
+    [Total Revenue],
+    DATEADD ( 'Date'[Date], -1, MONTH )
+)
+
+Revenue Growth Rate MoM % =
+VAR CurrentRevenue = [Total Revenue]
+VAR PrevRevenue = [Revenue PM]
+RETURN
+DIVIDE ( CurrentRevenue - PrevRevenue, PrevRevenue )
+
+Revenue per Passenger =
+DIVIDE ( [Total Revenue], [Total Passengers] )
+
+Average Revenue per Flight =
+DIVIDE ( [Total Revenue], [Total Flights] )

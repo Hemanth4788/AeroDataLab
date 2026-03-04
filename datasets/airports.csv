@@ -1,0 +1,11 @@
+AirportID,AirportName,City,Country
+AP001,Indira Gandhi Intl Airport,Delhi,India
+AP002,Chhatrapati Shivaji Airport,Mumbai,India
+AP003,Dubai Intl Airport,Dubai,United Arab Emirates
+AP004,Singapore Changi Airport,Singapore,Singapore
+AP005,John F. Kennedy Intl Airport,New York,United States
+AP006,Los Angeles Intl Airport,Los Angeles,United States
+AP007,Frankfurt Airport,Frankfurt,Germany
+AP008,London Heathrow Airport,London,United Kingdom
+AP009,Doha Hamad Intl Airport,Doha,Qatar
+AP010,Paris Charles de Gaulle,Paris,France
